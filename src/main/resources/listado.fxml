@@ -71,6 +71,13 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                     </columnResizePolicy>
                 </TableView>
+                <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="card-resumen">
+                    <children>
+                        <Label fx:id="lblTiposTotales" styleClass="subtitulo" text="Tipos totales de coches: Coche (0), Moto (0), Furgoneta (0)" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblTotalFacturado" styleClass="subtitulo" text="Total Facturado: 0,00 €" />
+                    </children>
+                </HBox>
             </children>
         </VBox>
     </center>

@@ -21,6 +21,9 @@ public class ListadoController {
     @FXML private ComboBox<String> cbxFiltrar;
     private javafx.collections.transformation.FilteredList<Vehiculo> vehiculosFiltrados;
     @FXML private TableColumn<Vehiculo, Void> colEliminar;
+    @FXML private Label lblTiposTotales;
+    @FXML private Label lblTotalFacturado;
+
 
     @FXML
     public void initialize() {
@@ -37,6 +40,9 @@ public class ListadoController {
         txtBuscarMatricula.textProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
         cbxFiltrar.valueProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
         configurarColumnaEliminar();
+        actualizarResumen();
+        TallerData.getVehiculos().addListener((javafx.collections.ListChangeListener<Vehiculo>) c -> actualizarResumen());
+
     }
 
     @FXML
@@ -103,5 +109,13 @@ public class ListadoController {
         }
     }
 
+    private void actualizarResumen() {
+        long coches = TallerData.getVehiculos().stream().filter(v -> v.getTipo().equalsIgnoreCase("Coche")).count();
+        long motos = TallerData.getVehiculos().stream().filter(v -> v.getTipo().equalsIgnoreCase("Moto")).count();
+        long furgos = TallerData.getVehiculos().stream().filter(v -> v.getTipo().equalsIgnoreCase("Furgoneta")).count();
+
+        lblTiposTotales.setText("Tipos totales de coches: Coche (" + coches + "), Moto (" + motos + "), Furgoneta (" + furgos + ")");
+        lblTotalFacturado.setText(String.format("Total Facturado: %.2f €", TallerData.getTotalFacturadoTaller()));
+    }
 
 }
