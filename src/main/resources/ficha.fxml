@@ -84,6 +84,15 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                     </columnResizePolicy>
                 </TableView>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <Label styleClass="subtitulo" text="Nueva cita:" />
+                        <DatePicker fx:id="dpFechaCita" prefWidth="155.0" promptText="Fecha" />
+                        <TextField fx:id="txtMotivoCita" promptText="Motivo" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtImporteCita" prefWidth="120.0" promptText="Importe (€)" />
+                        <Button onAction="#registrarReparacion" styleClass="btn-destacado" text="+" />
+                    </children>
+                </HBox>
             </children>
         </VBox>
     </center>

@@ -24,6 +24,9 @@ public class FichaController {
     @FXML private TableColumn<Cita, String> colFecha;
     @FXML private TableColumn<Cita, String> colMotivo;
     @FXML private TableColumn<Cita, String> colImporte;
+    @FXML private DatePicker dpFechaCita;
+    @FXML private TextField txtMotivoCita;
+    @FXML private TextField txtImporteCita;
 
     protected Vehiculo vehiculo;
 
@@ -44,6 +47,7 @@ public class FichaController {
         colImporte.setCellValueFactory(c -> new SimpleStringProperty(String.format("%.2f €", c.getValue().getImporte())));
 
         tablaCitas.setItems(vehiculo.getCitas());
+        dpFechaCita.setValue(java.time.LocalDate.now());
     }
 
     @FXML
@@ -63,4 +67,35 @@ public class FichaController {
             e.printStackTrace();
         }
     }
+    @FXML
+    private void registrarReparacion() {
+        java.time.LocalDate fecha = dpFechaCita.getValue();
+        String motivo = txtMotivoCita.getText() == null ? "" : txtMotivoCita.getText().trim();
+        String importeStr = txtImporteCita.getText() == null ? "" : txtImporteCita.getText().trim().replace(",", ".");
+
+        if (fecha == null || motivo.isEmpty() || importeStr.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Aviso");
+            alert.setHeaderText(null);
+            alert.setContentText("Rellena fecha, motivo e importe.");
+            alert.showAndWait();
+            return;
+        }
+
+        try {
+            double importe = Double.parseDouble(importeStr);
+            if (importe < 0) throw new NumberFormatException();
+
+            vehiculo.getCitas().add(new Cita(fecha, motivo, importe));
+            txtMotivoCita.clear();
+            txtImporteCita.clear();
+        } catch (NumberFormatException e) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Aviso");
+            alert.setHeaderText(null);
+            alert.setContentText("Introduce un importe numérico válido.");
+            alert.showAndWait();
+        }
+    }
+
 }
