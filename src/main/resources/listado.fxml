@@ -54,6 +54,9 @@
                     <children>
                         <Label fx:id="lblTitulo" styleClass="titulo" text="Listado de vehículos" />
                         <Region HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtBuscarMatricula" managed="false" prefWidth="180.0" promptText="Matrícula..." visible="false" />
+                        <Button fx:id="btnLupa" onAction="#toggleBuscador" styleClass="btn-primario" text="🔍" />
+                        <ComboBox fx:id="cbxFiltrar" prefWidth="150.0" promptText="Filtrar" />
                     </children>
                 </HBox>
 
