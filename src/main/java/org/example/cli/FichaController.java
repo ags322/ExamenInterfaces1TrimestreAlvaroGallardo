@@ -27,6 +27,8 @@ public class FichaController {
     @FXML private DatePicker dpFechaCita;
     @FXML private TextField txtMotivoCita;
     @FXML private TextField txtImporteCita;
+    @FXML private Label lblNumReparaciones;
+    @FXML private Label lblCosteTotal;
 
     protected Vehiculo vehiculo;
 
@@ -48,6 +50,7 @@ public class FichaController {
 
         tablaCitas.setItems(vehiculo.getCitas());
         dpFechaCita.setValue(java.time.LocalDate.now());
+        actualizarTotales();
     }
 
     @FXML
@@ -79,6 +82,7 @@ public class FichaController {
             alert.setHeaderText(null);
             alert.setContentText("Rellena fecha, motivo e importe.");
             alert.showAndWait();
+            txtImporteCita.clear();
             return;
         }
 
@@ -97,5 +101,11 @@ public class FichaController {
             alert.showAndWait();
         }
     }
+
+    private void actualizarTotales() {
+        lblNumReparaciones.setText("Num reparaciones: " + vehiculo.getCitas().size());
+        lblCosteTotal.setText(String.format("Coste total: %.2f €", vehiculo.getCosteTotalReparaciones()));
+    }
+
 
 }

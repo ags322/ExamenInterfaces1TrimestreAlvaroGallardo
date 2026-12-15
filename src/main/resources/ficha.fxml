@@ -69,10 +69,14 @@
 
                         <Label fx:id="lblFechaMatriculacion" text="Fecha Matr.: -" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                         <Label fx:id="lblTelefono" text="Teléfono: -" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                        <HBox fx:id="hboxTotalesFicha" spacing="20.0" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <HBox fx:id="hboxTotalesFicha" spacing="20.0" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                            <children>
+                                <Label fx:id="lblNumReparaciones" styleClass="subtitulo" text="Num reparaciones: 0" />
+                                <Label fx:id="lblCosteTotal" styleClass="subtitulo" text="Coste total: 0,00 €" />
+                            </children>
+                        </HBox>
                     </children>
                 </GridPane>
-
                 <TableView fx:id="tablaCitas" VBox.vgrow="ALWAYS">
                     <columns>
                         <TableColumn fx:id="colId" prefWidth="80.0" text="ID" />
