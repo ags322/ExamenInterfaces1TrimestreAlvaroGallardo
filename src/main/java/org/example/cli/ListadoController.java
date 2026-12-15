@@ -1,4 +1,4 @@
-package org.example.di;
+package org.example.cli;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -20,6 +20,7 @@ public class ListadoController {
     @FXML private Button btnLupa;
     @FXML private ComboBox<String> cbxFiltrar;
     private javafx.collections.transformation.FilteredList<Vehiculo> vehiculosFiltrados;
+    @FXML private TableColumn<Vehiculo, Void> colEliminar;
 
     @FXML
     public void initialize() {
@@ -35,7 +36,7 @@ public class ListadoController {
 
         txtBuscarMatricula.textProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
         cbxFiltrar.valueProperty().addListener((obs, oldVal, newVal) -> aplicarFiltros());
-
+        configurarColumnaEliminar();
     }
 
     @FXML
@@ -69,5 +70,38 @@ public class ListadoController {
             return coincideMatricula && coincideTipo;
         });
     }
+
+    private void configurarColumnaEliminar() {
+        colEliminar.setCellFactory(param -> new TableCell<>() {
+            private final Button btnEliminar = new Button("✖");
+            {
+                btnEliminar.getStyleClass().add("btn-destacado");
+                btnEliminar.setStyle("-fx-padding: 4 10;");
+                btnEliminar.setOnAction(e -> confirmarYEliminar(getTableView().getItems().get(getIndex())));
+            }
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : btnEliminar);
+            }
+        });
+    }
+
+    private void confirmarYEliminar(Vehiculo v) {
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmación");
+        confirmacion.setHeaderText("¿Seguro?");
+        confirmacion.setContentText("¿Deseas eliminar el vehículo " + v.getMatricula() + "?");
+
+        ButtonType btnSi = new ButtonType("✔ Sí");
+        ButtonType btnNo = new ButtonType("✖ No", ButtonBar.ButtonData.CANCEL_CLOSE);
+        confirmacion.getButtonTypes().setAll(btnSi, btnNo);
+
+        java.util.Optional<ButtonType> res = confirmacion.showAndWait();
+        if (res.isPresent() && res.get() == btnSi) {
+            TallerData.getVehiculos().remove(v);
+        }
+    }
+
 
 }
