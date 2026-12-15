@@ -1,14 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane prefHeight="760.0" prefWidth="1200.0" style="-fx-background-color: #F4F6F9;" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="org.example.di.AltaController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+    <left>
+        <VBox prefWidth="230.0" spacing="16.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets right="18.0" />
+            </BorderPane.margin>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-radius: 10;" styleClass="sidebar">
+                    <children>
+                        <ImageView fx:id="imgLogo" fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label styleClass="logo-texto" text="Taller AutoPlus" wrapText="true" />
+                    </children>
+                </HBox>
 
-</AnchorPane>
+                <VBox spacing="12.0" style="-fx-background-radius: 10;" styleClass="sidebar" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                            <children>
+                                <Button maxWidth="1.7976931348623157E308" onAction="#volverListado" styleClass="nav-btn" text="○ Listado" />
+                                <Button maxWidth="1.7976931348623157E308" styleClass="nav-btn, nav-btn-activo" text="○ Alta" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="usuario-card">
+                            <children>
+                                <Label styleClass="usuario-rol" text="Usuario:" />
+                                <Label styleClass="usuario-nombre" text="Alvaro Gallardo" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="20.0" styleClass="card" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="22.0" left="24.0" right="24.0" top="22.0" />
+            </padding>
+            <children>
+                <Label styleClass="titulo" text="Alta de vehículo" />
+
+                <GridPane hgap="20.0" maxWidth="650.0" vgap="18.0">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="200.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Matrícula *:" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtMatricula" promptText="Ej: 1234ABC" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Tipo *:" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" promptText="Selecciona tipo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Fecha matriculación:" GridPane.rowIndex="2" />
+                        <DatePicker fx:id="dpFechaMatriculacion" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Propietario *:" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtPropietario" promptText="Nombre completo" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                        <Label text="Teléfono:" GridPane.rowIndex="4" />
+                        <TextField fx:id="txtTelefono" promptText="Solo números (0-9)" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                    </children>
+                </GridPane>
+
+                <HBox alignment="CENTER_RIGHT" maxWidth="650.0">
+                    <children>
+                        <Button fx:id="btnGuardar" onAction="#guardarVehiculo" styleClass="btn-primario" text="Guardar" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
