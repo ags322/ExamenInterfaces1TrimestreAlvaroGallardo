@@ -1,44 +1,76 @@
+/* =========================================================
+   MANUAL DE ESTILOS - TALLER AUTOPLUS
+   Colores: Azul #1F3A5F | Amarillo #F5B700 | Blanco y Grises
+   Tipografía: 22pt negrita (títulos), 16pt (subtítulos), 14pt (texto)
+   ========================================================= */
+
 .root {
     -fx-font-family: "Segoe UI", Arial, sans-serif;
     -fx-font-size: 14pt;
     -fx-background-color: #F4F6F9;
 }
 
-.titulo {
-    -fx-font-size: 22pt;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1F3A5F;
-}
-
-.subtitulo {
-    -fx-font-size: 16pt;
-    -fx-font-weight: bold;
-    -fx-text-fill: #1F3A5F;
-}
-
-/* Asegura que todos los Label normales hereden 14pt y alto contraste */
+/* Texto base en toda la interfaz a 14pt y alto contraste */
 .label {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
     -fx-font-size: 14pt;
     -fx-text-fill: #1E293B;
 }
 
-/* Sobrescribe el tamaño de los títulos y subtítulos para que no los pise .label */
+/* Títulos principales a 22pt en negrita */
 .label.titulo {
     -fx-font-size: 22pt;
     -fx-font-weight: bold;
     -fx-text-fill: #1F3A5F;
 }
 
+/* Subtítulos a 16pt */
 .label.subtitulo {
     -fx-font-size: 16pt;
     -fx-font-weight: bold;
     -fx-text-fill: #1F3A5F;
 }
 
+.label.texto-secundario {
+    -fx-font-size: 14pt;
+    -fx-text-fill: #475569;
+}
+
+/* =========================================================
+   BARRA LATERAL Y CAJA DEL LOGO (Logo en negro)
+   ========================================================= */
+.sidebar {
+    -fx-background-color: #1F3A5F;
+    -fx-padding: 18;
+}
+
+/* Caja superior independiente para el logo con fondo blanco y borde azul */
+.logo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #1F3A5F;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 14 16;
+}
+
+/* Texto del logo en NEGRO */
 .label.logo-texto {
     -fx-font-size: 16pt;
     -fx-font-weight: bold;
-    -fx-text-fill: #FFFFFF;
+    -fx-text-fill: #000000;
+}
+
+/* Tarjeta del usuario activo (Alvaro Gallardo) */
+.usuario-card {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+}
+
+.label.usuario-rol {
+    -fx-font-size: 14pt;
+    -fx-text-fill: #E2E8F0;
 }
 
 .label.usuario-nombre {
@@ -47,7 +79,118 @@
     -fx-text-fill: #F5B700;
 }
 
-.label.usuario-rol {
+/* =========================================================
+   BOTONES DE NAVEGACIÓN Y ACCIÓN (Texto a 14pt)
+   ========================================================= */
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFFFFF;
     -fx-font-size: 14pt;
-    -fx-text-fill: #E2E8F0;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.nav-btn:hover {
+    -fx-background-color: rgba(245, 183, 0, 0.25);
+}
+
+/* Elemento seleccionado en amarillo #F5B700 */
+.nav-btn-activo {
+    -fx-background-color: #F5B700;
+    -fx-text-fill: #1F3A5F;
+    -fx-font-weight: bold;
+}
+
+/* Botones principales en azul #1F3A5F */
+.btn-primario {
+    -fx-background-color: #1F3A5F;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14pt;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-primario:hover {
+    -fx-background-color: #2A4D7D;
+}
+
+/* Acciones destacadas en amarillo #F5B700 */
+.btn-destacado {
+    -fx-background-color: #F5B700;
+    -fx-text-fill: #1F3A5F;
+    -fx-font-size: 14pt;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-destacado:hover {
+    -fx-background-color: #E0A800;
+}
+
+.btn-secundario {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #1F3A5F;
+    -fx-font-size: 14pt;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+/* =========================================================
+   TARJETAS, CONTROLES Y TABLAS (Texto a 14pt)
+   ========================================================= */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+}
+
+.card-resumen {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-color: #1F3A5F;
+    -fx-border-width: 0 0 0 5;
+    -fx-padding: 12 16;
+}
+
+.text-field, .combo-box, .date-picker {
+    -fx-font-size: 14pt;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.table-view {
+    -fx-font-size: 14pt;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1F3A5F;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 14pt;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+/* Fila seleccionada en amarillo #F5B700 */
+.table-row-cell:selected {
+    -fx-background-color: #F5B700;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #1F3A5F;
+    -fx-font-weight: bold;
 }
