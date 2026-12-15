@@ -1,14 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane prefHeight="760.0" prefWidth="1200.0" style="-fx-background-color: #F4F6F9;" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="org.example.di.ListadoController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+    <left>
+        <VBox prefWidth="230.0" spacing="16.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets right="18.0" />
+            </BorderPane.margin>
+            <children>
+                <!-- Caja 1: Solo LOGO -->
+                <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-radius: 10;" styleClass="sidebar">
+                    <children>
+                        <ImageView fx:id="imgLogo" fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label styleClass="logo-texto" text="Taller AutoPlus" wrapText="true" />
+                    </children>
+                </HBox>
 
-</AnchorPane>
+                <!-- Caja 2: Navegación vertical separada + Usuario abajo -->
+                <VBox spacing="12.0" style="-fx-background-radius: 10;" styleClass="sidebar" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                            <children>
+                                <Button maxWidth="1.7976931348623157E308" styleClass="nav-btn, nav-btn-activo" text="○ Listado" />
+                                <Button maxWidth="1.7976931348623157E308" onAction="#irAAlta" styleClass="nav-btn" text="○ Alta" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="usuario-card">
+                            <children>
+                                <Label styleClass="usuario-rol" text="Usuario:" />
+                                <Label styleClass="usuario-nombre" text="Alvaro Gallardo" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox fx:id="vboxCentral" spacing="16.0" styleClass="card" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="22.0" left="24.0" right="24.0" top="22.0" />
+            </padding>
+            <children>
+                <HBox fx:id="hboxCabecera" alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label fx:id="lblTitulo" styleClass="titulo" text="Listado de vehículos" />
+                        <Region HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+
+                <TableView fx:id="tblListaVehiculos" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colMatricula" prefWidth="180.0" text="Matrícula" />
+                        <TableColumn fx:id="colTipo" prefWidth="180.0" text="Tipo" />
+                        <TableColumn fx:id="colPropietario" prefWidth="340.0" text="Propietario" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
