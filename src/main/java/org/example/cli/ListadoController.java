@@ -31,7 +31,7 @@ public class ListadoController {
         colTipo.setCellValueFactory(cell -> cell.getValue().tipoProperty());
         colPropietario.setCellValueFactory(cell -> cell.getValue().propietarioProperty());
 
-        cbxFiltrar.getItems().addAll("Todos", "Coche", "Moto", "Furgoneta");
+        cbxFiltrar.getItems().addAll("Todos", "Turismo", "Moto", "Furgoneta");
         cbxFiltrar.setValue("Todos");
 
         vehiculosFiltrados = new javafx.collections.transformation.FilteredList<>(TallerData.getVehiculos(), v -> true);
@@ -110,11 +110,11 @@ public class ListadoController {
     }
 
     private void actualizarResumen() {
-        long coches = TallerData.getVehiculos().stream().filter(v -> v.getTipo().equalsIgnoreCase("Coche")).count();
+        long turismos = TallerData.getVehiculos().stream().filter(v -> v.getTipo().equalsIgnoreCase("Turismo")).count();
         long motos = TallerData.getVehiculos().stream().filter(v -> v.getTipo().equalsIgnoreCase("Moto")).count();
         long furgos = TallerData.getVehiculos().stream().filter(v -> v.getTipo().equalsIgnoreCase("Furgoneta")).count();
 
-        lblTiposTotales.setText("Tipos totales de coches: Coche (" + coches + "), Moto (" + motos + "), Furgoneta (" + furgos + ")");
+        lblTiposTotales.setText("Tipos totales: Turismo (" + turismos + "), Moto (" + motos + "), Furgoneta (" + furgos + ")");
         lblTotalFacturado.setText(String.format("Total Facturado: %.2f €", TallerData.getTotalFacturadoTaller()));
     }
 

@@ -19,7 +19,7 @@ public class AltaController {
 
     @FXML
     public void initialize() {
-        cmbTipo.getItems().addAll("Coche", "Moto", "Furgoneta");
+        cmbTipo.getItems().addAll("Turismo", "Moto", "Furgoneta");
         txtTelefono.setTextFormatter(new TextFormatter<>(change ->
                 change.getControlNewText().matches("\\d*") ? change : null
         ));

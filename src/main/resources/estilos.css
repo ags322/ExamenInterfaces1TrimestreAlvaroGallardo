@@ -1,0 +1,53 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14pt;
+    -fx-background-color: #F4F6F9;
+}
+
+.titulo {
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F3A5F;
+}
+
+.subtitulo {
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F3A5F;
+}
+
+/* Asegura que todos los Label normales hereden 14pt y alto contraste */
+.label {
+    -fx-font-size: 14pt;
+    -fx-text-fill: #1E293B;
+}
+
+/* Sobrescribe el tamaño de los títulos y subtítulos para que no los pise .label */
+.label.titulo {
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F3A5F;
+}
+
+.label.subtitulo {
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F3A5F;
+}
+
+.label.logo-texto {
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.label.usuario-nombre {
+    -fx-font-size: 14pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F5B700;
+}
+
+.label.usuario-rol {
+    -fx-font-size: 14pt;
+    -fx-text-fill: #E2E8F0;
+}
