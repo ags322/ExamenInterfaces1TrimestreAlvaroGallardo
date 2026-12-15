@@ -1,14 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane prefHeight="760.0" prefWidth="1200.0" style="-fx-background-color: #F4F6F9;" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="org.example.di.FichaController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+    <left>
+        <VBox prefWidth="230.0" spacing="16.0" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets right="18.0" />
+            </BorderPane.margin>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-radius: 10;" styleClass="sidebar">
+                    <children>
+                        <ImageView fx:id="imgLogo" fitHeight="42.0" fitWidth="42.0" pickOnBounds="true" preserveRatio="true" />
+                        <Label styleClass="logo-texto" text="Taller AutoPlus" wrapText="true" />
+                    </children>
+                </HBox>
 
-</AnchorPane>
+                <VBox spacing="12.0" style="-fx-background-radius: 10;" styleClass="sidebar" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+                            <children>
+                                <Button maxWidth="1.7976931348623157E308" onAction="#volverListado" styleClass="nav-btn" text="○ Listado" />
+                                <Button maxWidth="1.7976931348623157E308" onAction="#irAAlta" styleClass="nav-btn" text="○ Alta" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="4.0" styleClass="usuario-card">
+                            <children>
+                                <Label styleClass="usuario-rol" text="Usuario:" />
+                                <Label styleClass="usuario-nombre" text="Alvaro Gallardo" />
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox fx:id="vboxFicha" spacing="16.0" styleClass="card" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="22.0" left="24.0" right="24.0" top="22.0" />
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <Label styleClass="titulo" text="Listado de Vehículos / Ficha de vehículo" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#volverListado" styleClass="btn-primario" text="←" />
+                    </children>
+                </HBox>
+
+                <GridPane hgap="20.0" styleClass="card-resumen" vgap="10.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                    </columnConstraints>
+                    <children>
+                        <Label fx:id="lblMatricula" styleClass="subtitulo" text="Matrícula: -" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Label fx:id="lblTipo" text="Tipo: -" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label fx:id="lblPropietario" text="Propietario: -" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+
+                        <Label fx:id="lblFechaMatriculacion" text="Fecha Matr.: -" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Label fx:id="lblTelefono" text="Teléfono: -" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <HBox fx:id="hboxTotalesFicha" spacing="20.0" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                    </children>
+                </GridPane>
+
+                <TableView fx:id="tablaCitas" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="80.0" text="ID" />
+                        <TableColumn fx:id="colFecha" prefWidth="150.0" text="Fecha" />
+                        <TableColumn fx:id="colMotivo" prefWidth="450.0" text="Motivo" />
+                        <TableColumn fx:id="colImporte" prefWidth="150.0" text="Importe (€)" />
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

@@ -23,7 +23,7 @@ public class ListadoController {
     @FXML private TableColumn<Vehiculo, Void> colEliminar;
     @FXML private Label lblTiposTotales;
     @FXML private Label lblTotalFacturado;
-
+    @FXML private TableColumn<Vehiculo, Void> colDetalle;
 
     @FXML
     public void initialize() {
@@ -42,7 +42,7 @@ public class ListadoController {
         configurarColumnaEliminar();
         actualizarResumen();
         TallerData.getVehiculos().addListener((javafx.collections.ListChangeListener<Vehiculo>) c -> actualizarResumen());
-
+        configurarColumnaDetalle();
     }
 
     @FXML
@@ -116,6 +116,31 @@ public class ListadoController {
 
         lblTiposTotales.setText("Tipos totales de coches: Coche (" + coches + "), Moto (" + motos + "), Furgoneta (" + furgos + ")");
         lblTotalFacturado.setText(String.format("Total Facturado: %.2f €", TallerData.getTotalFacturadoTaller()));
+    }
+
+    private void configurarColumnaDetalle() {
+        colDetalle.setCellFactory(param -> new TableCell<>() {
+            private final Button btnVerDetalle = new Button("👁");
+            {
+                btnVerDetalle.getStyleClass().add("btn-primario");
+                btnVerDetalle.setStyle("-fx-padding: 4 10;");
+                btnVerDetalle.setOnAction(e -> abrirFicha(getTableView().getItems().get(getIndex())));
+            }
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : btnVerDetalle);
+            }
+        });
+    }
+
+    private void abrirFicha(Vehiculo v) {
+        TallerData.setVehiculoSeleccionado(v);
+        try {
+            Main.cambiarVista("/ficha.fxml");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 }
